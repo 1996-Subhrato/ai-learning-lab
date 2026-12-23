@@ -2,6 +2,12 @@
 
 This file documents concepts learned while implementing features for this project.
 
+## v7.3.1: Sanitize AI Markdown and Chat Titles
+Learned:
+* **Cross-Site Scripting (XSS):** Assigning untrusted text to `innerHTML` lets it run code. Use `textContent` when no formatting is needed, and a sanitizer when it is.
+* **Sanitize Last:** Clean the final HTML after Markdown parsing, because the parser itself can produce unsafe output such as `javascript:` links.
+* **Subresource Integrity:** Pinning a CDN file to an exact version and hash makes the browser reject it if its contents change.
+
 ## v7.0.0: PostgreSQL Connection
 Learned:
 * **Fail-Fast Methodology:** When building backend services, it is much safer for an application to crash immediately on startup if a core dependency (like the database) is missing, rather than starting successfully and throwing 500 errors to users later. Wrapping initialization in a top-level `async/await` block makes this straightforward.

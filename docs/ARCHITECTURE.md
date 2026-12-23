@@ -35,3 +35,16 @@ Next Chunk
 ↓
 Response Ends
 
+## Rendering Flow
+AI Markdown
+↓
+`marked` (Markdown to HTML)
+↓
+DOMPurify (remove unsafe HTML)
+↓
+Page
+↓
+`highlight.js` (color code blocks)
+
+Chat titles are always inserted as plain text.
+

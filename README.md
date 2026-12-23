@@ -1,6 +1,6 @@
 # AI Assistant
 
-![Version](https://img.shields.io/badge/version-7.3.0-blue)
+![Version](https://img.shields.io/badge/version-7.3.1-blue)
 ![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
@@ -30,7 +30,7 @@ A full-stack AI chat application powered by Google Gemini. It streams responses 
 - **Stop generating:** interrupt a reply at any time and keep the partial text.
 - **Regenerate:** replace the latest completed reply with a new one.
 - **Copy response:** copy a completed reply to the clipboard, with visual confirmation.
-- **Markdown and code:** formatted text and syntax-highlighted code blocks.
+- **Markdown and code:** formatted text and syntax-highlighted code blocks, sanitized before display.
 
 ### Chat management
 
@@ -72,7 +72,7 @@ A full-stack AI chat application powered by Google Gemini. It streams responses 
 | Frontend | HTML, CSS, vanilla JavaScript, [EJS](https://ejs.co/) |
 | AI | [Google Gemini SDK](https://www.npmjs.com/package/@google/generative-ai), [OpenAI SDK](https://www.npmjs.com/package/openai) |
 | Database | [PostgreSQL](https://www.postgresql.org/), [node-postgres](https://node-postgres.com/) |
-| Rendering | [Marked](https://marked.js.org/), [highlight.js](https://highlightjs.org/), [Lucide](https://lucide.dev/) |
+| Rendering | [Marked](https://marked.js.org/), [highlight.js](https://highlightjs.org/), [DOMPurify](https://github.com/cure53/DOMPurify), [Lucide](https://lucide.dev/) |
 
 ## Getting Started
 
@@ -223,15 +223,16 @@ After the first completed exchange, the browser calls `/google/title` to name th
 This project is under active development and is not yet ready for public deployment.
 
 - **Chat storage:** conversations are currently saved only in the browser. The PostgreSQL layer is in place, but it is not yet connected to the chat interface.
-- **Security:** user authentication and sanitization of rendered HTML have not been added yet.
+- **Security:** AI replies are sanitized before display, but user authentication has not been added yet.
 
-See the [Roadmap](./docs/ROADMAP.md) for planned work.
+See the [Feature Tracker](./docs/TRACKER.md) for current progress and planned work.
 
 ## Documentation
 
 - [Architecture](./docs/ARCHITECTURE.md)
 - [Changelog](./docs/CHANGELOG.md)
 - [Project History](./docs/PROJECT_HISTORY.md)
+- [Feature Tracker](./docs/TRACKER.md)
 - [Roadmap](./docs/ROADMAP.md)
 - [Learnings](./docs/LEARNINGS.md)
 

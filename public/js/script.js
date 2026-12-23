@@ -427,9 +427,22 @@ function clearConversation() {
     messages.innerHTML = "";
 }
 
+// AI output is untrusted: only formatting HTML may reach the page.
+const MARKDOWN_SANITIZE_CONFIG = {
+    USE_PROFILES: { html: true },
+    FORBID_TAGS: ["style", "form"],
+    FORBID_ATTR: ["style"]
+};
+
 function renderMarkdown(container, markdownText) {
+    // Without the sanitizer (e.g. blocked CDN), show plain text rather than unsafe HTML
+    if (!window.DOMPurify || !DOMPurify.isSupported) {
+        container.textContent = markdownText;
+        return;
+    }
+    
     const html = marked.parse(markdownText);
-    container.innerHTML = html;
+    container.innerHTML = DOMPurify.sanitize(html, MARKDOWN_SANITIZE_CONFIG);
     container.querySelectorAll("pre code").forEach((block) => {
         hljs.highlightElement(block);
     });
@@ -457,7 +470,8 @@ function createSidebarItem(chat) {
     
     const titleWrapper = document.createElement("div");
     titleWrapper.className = "chat-title-wrapper";
-    titleWrapper.innerHTML = `<i data-lucide="message-square"></i> <span>${chat.title}</span>`;
+    titleWrapper.innerHTML = `<i data-lucide="message-square"></i> <span></span>`;
+    titleWrapper.querySelector("span").textContent = chat.title;
     
     const actionsDiv = document.createElement("div");
     actionsDiv.className = "chat-actions";

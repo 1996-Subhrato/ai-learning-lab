@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v7.3.1] - 2026-12-23
+### Fixed
+- **Script Injection (XSS):** AI replies are now sanitized with DOMPurify before being added to the page, and sidebar chat titles are rendered as plain text. Previously, HTML in either one could run code in the browser.
+### Added
+- **DOMPurify:** Loaded from a CDN at a pinned version (3.5.2) with an integrity hash. If it fails to load, replies are shown as plain text.
+
 ## [v7.3.0] - 2026-07-18
 ### Added
 - **Chat Repository:** Implemented `repositories/chatRepository.js` providing dedicated, parameterized data access methods (`createChat`, `getChats`, `getChatById`, `renameChat`, `deleteChat`) for the PostgreSQL `chats` table.

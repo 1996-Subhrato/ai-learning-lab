@@ -2,6 +2,27 @@
 
 This file serves as a complete development journal for the project. New features and updates are logged here.
 
+### Version v7.3.1
+**Date:** 2026-12-23
+**Feature Name:** Sanitize AI Markdown and Chat Titles
+**Objective:** Prevent AI replies and chat titles from running code in the page.
+**Problem Statement:** Both values were inserted through `innerHTML` without cleaning, so HTML such as an image with an `onerror` handler could execute (cross-site scripting).
+**What Was Implemented:**
+* **Sanitized Markdown:** `renderMarkdown()` passes the output of `marked` through DOMPurify before inserting it.
+* **Plain-Text Titles:** `createSidebarItem()` sets the chat title with `textContent`.
+* **Safe Fallback:** If DOMPurify is unavailable, replies are shown as plain text.
+**Internal Working:** Markdown is parsed to HTML, sanitized, inserted, and then highlighted. The sanitizer allows standard HTML formatting and also blocks `style` and `form` tags and inline styles, which could be used to cover or imitate the interface.
+**Architecture Decisions:** Sanitizing happens at render time, so chats already saved in `localStorage` are protected and the original text is preserved for copying.
+**Libraries Used:** `DOMPurify` 3.5.2.
+**Folder/File Changes:** Modified `public/js/script.js` and `views/index.ejs`.
+**Challenges Faced:** Removing unsafe HTML without breaking Markdown formatting or HTML shown inside code blocks.
+**Solutions:** Sanitized the parsed HTML rather than the raw Markdown, so escaped code examples remain unchanged.
+**Lessons Learned:** AI output must be treated as untrusted input, just like text typed by a user.
+**Screenshots Placeholder:** N/A
+**Next Improvements:** Make Stop cancel the Gemini request (Tracker item 1.2).
+
+---
+
 ### Version v7.3.0
 **Date:** 2026-07-18
 **Feature Name:** Chat Repository (PR 3.4)
