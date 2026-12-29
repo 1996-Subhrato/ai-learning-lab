@@ -25,6 +25,11 @@ CREATE TABLE IF NOT EXISTS messages (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- Block access through Supabase's public API. No policies are defined on purpose:
+-- the backend connects as the table owner, which bypasses Row-Level Security.
+ALTER TABLE chats ENABLE ROW LEVEL SECURITY;
+ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
+
 -- Create indexes for improved retrieval performance (e.g., fetching a chat's history ordered by time)
 CREATE INDEX IF NOT EXISTS idx_messages_chat_id ON messages(chat_id);
 CREATE INDEX IF NOT EXISTS idx_messages_created_at ON messages(created_at);

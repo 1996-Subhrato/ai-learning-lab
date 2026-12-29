@@ -2,7 +2,7 @@
 
 Where the app is today, and what it needs to become a full assistant like ChatGPT or Claude.
 
-**App version:** v7.3.1 · **Last updated:** 2026-12-23
+**App version:** v7.3.2 · **Last updated:** 2026-12-29
 
 ## How to use this tracker
 
@@ -30,7 +30,7 @@ Where the app is today, and what it needs to become a full assistant like ChatGP
 
 | Category | Done | Started | To do | Total |
 |---|---|---|---|---|
-| [1. Stability and Security Fixes](#1-stability-and-security-fixes) | 1 | 0 | 12 | 13 |
+| [1. Stability and Security Fixes](#1-stability-and-security-fixes) | 2 | 0 | 12 | 14 |
 | [2. Database-Backed Chats](#2-database-backed-chats) | 3 | 0 | 7 | 10 |
 | [3. Accounts and Access](#3-accounts-and-access) | 0 | 0 | 9 | 9 |
 | [4. Core Chat Experience](#4-core-chat-experience) | 7 | 0 | 8 | 15 |
@@ -40,7 +40,7 @@ Where the app is today, and what it needs to become a full assistant like ChatGP
 | [8. Files and Images](#8-files-and-images) | 0 | 0 | 6 | 6 |
 | [9. Knowledge and Tools](#9-knowledge-and-tools) | 0 | 0 | 9 | 9 |
 | [10. Voice and Growth](#10-voice-and-growth) | 0 | 0 | 8 | 8 |
-| **Total** | **16** | **2** | **84** | **102** |
+| **Total** | **17** | **2** | **84** | **103** |
 
 ## 1. Stability and Security Fixes
 
@@ -61,6 +61,7 @@ Where the app is today, and what it needs to become a full assistant like ChatGP
 | 1.11 | Close the mobile sidebar after choosing a chat | ⬜ | Should | |
 | 1.12 | Preserve line breaks in user messages | ⬜ | Should | They are saved but collapse on screen |
 | 1.13 | Remove or protect the OpenAI demo endpoints | ⬜ | Should | Anyone who can reach the server can spend API credit |
+| 1.14 | Block public access to the database tables | ✅ | Must | Done in v7.3.2 with Row-Level Security |
 
 ## 2. Database-Backed Chats
 

@@ -1,6 +1,6 @@
 # AI Assistant
 
-![Version](https://img.shields.io/badge/version-7.3.1-blue)
+![Version](https://img.shields.io/badge/version-7.3.2-blue)
 ![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)

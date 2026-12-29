@@ -2,6 +2,11 @@
 
 This file documents concepts learned while implementing features for this project.
 
+## v7.3.2: Enable Row-Level Security
+Learned:
+* **Row-Level Security (RLS):** PostgreSQL can restrict which rows each database role may access. With RLS enabled and no policies, access is denied by default.
+* **Owner Bypass:** Table owners skip RLS by default, so the backend must still check chat ownership itself once user accounts exist.
+
 ## v7.3.1: Sanitize AI Markdown and Chat Titles
 Learned:
 * **Cross-Site Scripting (XSS):** Assigning untrusted text to `innerHTML` lets it run code. Use `textContent` when no formatting is needed, and a sanitizer when it is.

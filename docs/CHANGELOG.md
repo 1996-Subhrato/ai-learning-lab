@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v7.3.2] - 2026-12-29
+### Fixed
+- **Public Database Access:** Enabled Row-Level Security on the `chats` and `messages` tables. Supabase's public API roles could previously read and modify both tables.
+
 ## [v7.3.1] - 2026-12-23
 ### Fixed
 - **Script Injection (XSS):** AI replies are now sanitized with DOMPurify before being added to the page, and sidebar chat titles are rendered as plain text. Previously, HTML in either one could run code in the browser.

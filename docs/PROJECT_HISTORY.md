@@ -2,6 +2,25 @@
 
 This file serves as a complete development journal for the project. New features and updates are logged here.
 
+### Version v7.3.2
+**Date:** 2026-12-29
+**Feature Name:** Enable Row-Level Security
+**Objective:** Block public access to the chat tables through Supabase's automatic API.
+**Problem Statement:** Supabase Security Advisor reported `rls_disabled_in_public` for `chats` and `messages`. The `anon` and `authenticated` roles had full access to both tables. Both were empty when the issue was fixed.
+**What Was Implemented:**
+* **Row-Level Security:** Enabled on both tables in the live database and in `database/schema.sql`.
+**Internal Working:** With Row-Level Security enabled and no policies, the public API roles cannot see or change any rows. The backend connects as the table owner, which bypasses these rules.
+**Architecture Decisions:** No policies were added because the browser never accesses Supabase directly. All data access goes through the Express server.
+**Libraries Used:** None.
+**Folder/File Changes:** Modified `database/schema.sql`.
+**Challenges Faced:** Confirming that the public roles were blocked without leaving test data behind.
+**Solutions:** Tested each role inside a transaction that was rolled back.
+**Lessons Learned:** Tables created with SQL in Supabase may be reachable through its public API unless Row-Level Security is enabled.
+**Screenshots Placeholder:** N/A
+**Next Improvements:** Make Stop cancel the Gemini request (Tracker item 1.2).
+
+---
+
 ### Version v7.3.1
 **Date:** 2026-12-23
 **Feature Name:** Sanitize AI Markdown and Chat Titles

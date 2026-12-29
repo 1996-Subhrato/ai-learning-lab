@@ -48,3 +48,5 @@ Page
 
 Chat titles are always inserted as plain text.
 
+## Database Access
+Only the Express server accesses PostgreSQL. Row-Level Security is enabled without policies on `chats` and `messages`, which blocks Supabase's public API.
